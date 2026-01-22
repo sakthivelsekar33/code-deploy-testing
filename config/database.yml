@@ -1,0 +1,40 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+
+development:
+  <<: *default
+  database: code_deploy_testing_development
+  host: 127.0.0.1
+  port: 5432
+  username: sakthivel_sekar
+  password: 
+
+test:
+  <<: *default
+  database: code_deploy_testing_test
+  host: 127.0.0.1
+  port: 5432
+  username: sakthivel_sekar
+  password: 
+
+production:
+  primary: &primary_production
+    <<: *default
+    database: code_deploy_testing_production
+    username: code_deploy_testing
+    password: <%= ENV["CODE_DEPLOY_TESTING_DATABASE_PASSWORD"] %>
+  cache:
+    <<: *primary_production
+    database: code_deploy_testing_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: code_deploy_testing_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: code_deploy_testing_production_cable
+    migrations_paths: db/cable_migrate

@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "../../../../Hobby/web-component-testing"
+		},
+		{
+			"path": ".."
+		},
+		{
+			"path": "../../../rails-events-logs/rails-events-testing"
+		}
+	],
+	"settings": {}
+}
